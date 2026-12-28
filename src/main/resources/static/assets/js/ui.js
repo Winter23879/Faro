@@ -1,5 +1,5 @@
 /**
- * Shared vocabulary for the Faro front end: icons, labels, formatters
+ * Shared vocabulary for the Kurono front end: icons, labels, formatters
  * and the tiny localStorage-backed "Saved" shelf.
  */
 

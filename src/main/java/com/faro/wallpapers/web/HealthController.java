@@ -14,7 +14,7 @@ public class HealthController {
     public Map<String, Object> health() {
         return Map.of(
                 "status", "ok",
-                "service", "faro",
+                "service", "kurono",
                 "time", Instant.now().toString()
         );
     }

@@ -14,7 +14,7 @@ export async function get(endpoint, params = {}, ttl = 600) {
   const url = new URL(endpoint);
   url.search = new URLSearchParams(params);
   const response = await fetch(url, {
-    headers: { 'User-Agent': 'Faro/1.0 (https://github.com/Winter23879/Faro)', Accept: 'application/json' },
+    headers: { 'User-Agent': 'Kurono/1.0 (https://kurono.pages.dev/)', Accept: 'application/json' },
     signal: AbortSignal.timeout(12000),
     cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': ttl, '400-599': -1 } },
   });

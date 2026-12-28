@@ -94,13 +94,13 @@ async function download(piece,env) {
     const url = new URL(piece.previewUrl);
     const origins = ['https://w.wallhaven.cc','https://images-assets.nasa.gov','https://upload.wikimedia.org','https://www.bing.com'];
     if (!origins.includes(url.origin)) throw new ApiError(502,'Unexpected file host.');
-    file = await fetch(url,{redirect:'manual',headers:{'User-Agent':'Faro/1.0 (https://github.com/Winter23879/Faro)'}});
+    file = await fetch(url,{redirect:'manual',headers:{'User-Agent':'Kurono/1.0 (https://kurono.pages.dev/)'}});
   }
   const type = file.headers.get('content-type')?.split(';')[0];
   if (!file.ok || !/^image\/(jpeg|png|webp|avif|gif)$/.test(type)) throw new ApiError(502,'Image unavailable.');
   const ext = type==='image/jpeg' ? 'jpg' : type.slice(6);
   return new Response(file.body,{headers:{'content-type':type,'cache-control':'no-store',
-    'content-disposition':`attachment; filename="faro-${piece.id}-${piece.width}x${piece.height}.${ext}"`}});
+    'content-disposition':`attachment; filename="kurono-${piece.id}-${piece.width}x${piece.height}.${ext}"`}});
 }
 
 export default {
@@ -109,7 +109,7 @@ export default {
     const path = url.pathname;
     try {
       if (request.method!=='GET') throw new ApiError(405,'GET required.');
-      if (path==='/api/health') return Response.json({service:'faro',status:'ok',time:new Date()});
+      if (path==='/api/health') return Response.json({service:'kurono',status:'ok',time:new Date()});
       const match = path.match(/^\/api\/wallpapers\/([\w.~-]{1,130})(\/file)?$/);
       if (match?.[2]) return await download((await detail(match[1])).piece,env);
       const cacheable = !url.search && (path==='/api/cover' || path==='/api/collections');

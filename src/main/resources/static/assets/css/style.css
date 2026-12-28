@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════
-   Faro — a quiet wallpaper archive
+   Kurono — a quiet wallpaper archive
    Fonts: Instrument Serif (display) · Geist (UI) · Geist Mono (labels)
    ════════════════════════════════════════════════════════════════════ */
 
@@ -563,6 +563,7 @@ section[id] { scroll-margin-top: calc(var(--head-h) + 14px); }
 .card__title { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .detail__info > * { flex-shrink:0; }
 @media (max-width:390px) { .nav .nav__link { padding-inline:5px; font-size:12px; } }
+@media (max-width:360px) { .brand .brand__mark { font-size:25px; } .nav .nav__link { padding-inline:3px; gap:4px; } }
 
 .browse { padding-bottom: clamp(56px, 8vw, 120px); }
 .browse__heading { max-width: 860px; min-width: 0; }

@@ -99,7 +99,7 @@ public class FallbackCatalog {
                         return new DownloadPayload(
                                 resource.getInputStream(),
                                 "image/jpeg",
-                                "faro-" + entry.id() + "-" + entry.width() + "x" + entry.height() + ".jpg",
+                                "kurono-" + entry.id() + "-" + entry.width() + "x" + entry.height() + ".jpg",
                                 entry.fileSize()
                         );
                     } catch (IOException e) {

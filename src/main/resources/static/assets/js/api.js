@@ -1,5 +1,5 @@
 /**
- * Small, typed-feeling wrapper around Faro's own JSON API.
+ * Wrapper around Kurono's JSON API.
  * Every function rejects with an ApiError carrying a human message.
  */
 
@@ -18,7 +18,7 @@ async function requestJson(url, { signal } = {}) {
     response = await fetch(url, { headers: { Accept: 'application/json' }, signal });
   } catch (err) {
     if (err && err.name === 'AbortError') throw err;
-    throw new ApiError('Faro could not reach its own server. Make sure the app is still running.', 0, 'NETWORK');
+    throw new ApiError('Kurono could not reach the server. Check your connection and try again.', 0, 'NETWORK');
   }
 
   const text = await response.text();
@@ -55,7 +55,7 @@ export function fetchWallpapers(params, { signal } = {}) {
   return requestJson(`/api/wallpapers?${query.toString()}`, { signal });
 }
 
-/** Streams the original file through Faro and returns it as a Blob. */
+/** Streams the original file through Kurono and returns it as a Blob. */
 export async function downloadWallpaper(id) {
   let response;
   try {
@@ -83,5 +83,5 @@ function filenameFrom(disposition, id) {
   }
   const plain = /filename="?([^";]+)"?/i.exec(disposition);
   if (plain) return plain[1].trim();
-  return `faro-${id}.jpg`;
+  return `kurono-${id}.jpg`;
 }

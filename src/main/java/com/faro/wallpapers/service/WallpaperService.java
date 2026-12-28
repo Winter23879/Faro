@@ -73,7 +73,7 @@ public class WallpaperService {
                 .orElseGet(() -> piece.fileType() == null ? "image/jpeg" : piece.fileType());
 
         String extension = extensionFor(contentType, piece.previewUrl());
-        String filename = "faro-" + piece.id() + "-" + piece.width() + "x" + piece.height() + "." + extension;
+        String filename = "kurono-" + piece.id() + "-" + piece.width() + "x" + piece.height() + "." + extension;
         Long contentLength = response.headers().firstValueAsLong("Content-Length").isPresent()
                 ? response.headers().firstValueAsLong("Content-Length").getAsLong()
                 : (piece.fileSize() > 0 ? piece.fileSize() : null);

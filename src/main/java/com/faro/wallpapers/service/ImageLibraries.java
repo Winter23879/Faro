@@ -193,7 +193,7 @@ public class ImageLibraries {
                 throw new UpstreamException("Image not available.");
             }
             Long length = response.headers().firstValueAsLong("Content-Length").stream().boxed().findFirst().orElse(null);
-            return new DownloadPayload(response.body(),type,"faro-"+id+(type.equals("image/png")?".png":".jpg"),length);
+            return new DownloadPayload(response.body(),type,"kurono-"+id+(type.equals("image/png")?".png":".jpg"),length);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new UpstreamException("Download interrupted.",e);

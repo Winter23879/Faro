@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "deploy": "npm run build:pages && wrangler pages deploy target/kurono-pages --project-name kurono --branch main",
+    "build:pages": "node cloudflare/build-pages.mjs",
+    "deploy:worker": "wrangler deploy",
     "check": "wrangler deploy --dry-run"
   },
   "devDependencies": { "wrangler": "4.177.0" }

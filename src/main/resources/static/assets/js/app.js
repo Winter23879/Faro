@@ -1,5 +1,5 @@
 /**
- * Faro — front end.
+ * Kurono — front end.
  * Plain ES modules, no framework: the URL is the source of truth for search
  * state, the grid is rendered from /api/wallpapers, and Saved lives in
  * localStorage so it works without accounts.
@@ -12,7 +12,7 @@ import {
   fetchDetail,
   downloadWallpaper,
   ApiError,
-} from './api.js';
+} from './api.js?v=4';
 
 import {
   ICONS,
@@ -296,7 +296,7 @@ function sourceLabel(piece) {
   return SOURCES[piece?.source] || 'Reserve shelf';
 }
 
-/** Wallhaven pieces arrive untitled; Faro labels them by archive ID instead of inventing one. */
+/** Wallhaven pieces arrive untitled; use their archive ID. */
 function displayTitle(piece) {
   if (!piece) return 'Wallpaper';
   return piece.title || `Frame ${String(piece.id).toUpperCase()}`;
@@ -404,7 +404,7 @@ function loadCover() {
       coverActions.hidden = true;
       coverTags.replaceChildren();
       coverTitle.textContent = 'The cover is resting.';
-      coverLede.textContent = 'Today’s pick could not be loaded. Refresh in a moment — Faro will try again.';
+      coverLede.textContent = 'Today’s pick could not be loaded. Refresh in a moment to try again.';
       coverCapLeft.textContent = '';
       coverCapLink.hidden = true;
       console.warn('Cover unavailable:', err);

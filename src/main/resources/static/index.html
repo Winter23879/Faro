@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Faro — A quiet wallpaper archive</title>
-  <meta name="description" content="Faro is a quiet, high-resolution wallpaper archive. Search live wallpapers from Wallhaven, filter by shape, resolution and colour, preview on desktop and phone, and download in one click.">
+  <title>Kurono — A quiet wallpaper archive</title>
+  <meta name="description" content="Explore high-resolution wallpapers on Kurono. Filter by shape, resolution and colour, preview on desktop and phone, and download in one click.">
+  <link rel="canonical" href="https://kurono.pages.dev/">
   <meta name="theme-color" content="#f2efe8">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.svg?v=kurono" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://th.wallhaven.cc" crossorigin>
   <link rel="preconnect" href="https://w.wallhaven.cc" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <link rel="stylesheet" href="/assets/css/style.css?v=4">
 </head>
 <body>
   <a class="skip" href="#browse">Skip to wallpapers</a>
 
   <header class="site-head" id="top">
     <div class="wrap site-head__inner">
-      <a class="brand" href="/" id="brand" aria-label="Faro — home">
-        <span class="brand__mark">Faro</span>
+      <a class="brand" href="/" id="brand" aria-label="Kurono — home">
+        <span class="brand__mark">Kurono</span>
         <span class="brand__sub">Wallpaper archive</span>
       </a>
 
@@ -209,7 +210,7 @@
 
         <div class="grid__error" id="grid-error" hidden>
           <p class="grid__empty-title serif">The archive didn't answer.</p>
-          <p class="grid__empty-text">Check your connection and try again — Faro will pick up right where you left off.</p>
+          <p class="grid__empty-text">Check your connection and try again — Kurono will pick up right where you left off.</p>
           <button class="btn btn--outline" id="error-retry" type="button">Try again</button>
         </div>
 
@@ -250,7 +251,7 @@
     <div class="wrap">
       <div class="site-foot__top">
         <div class="site-foot__brand">
-          <span class="brand__mark">Faro</span>
+          <span class="brand__mark">Kurono</span>
           <p>A quiet archive for the thing behind everything else.</p>
         </div>
         <div class="site-foot__cols">
@@ -264,12 +265,12 @@
           </div>
           <div>
             <h3 class="mono">Built with</h3>
-            <p>Java 21, Spring Boot, Caffeine caches and plain JavaScript. A student portfolio project.</p>
+            <p>Kurono runs on Cloudflare Pages with a JavaScript API. The project also includes a Java 21 and Spring Boot backend.</p>
           </div>
         </div>
       </div>
       <div class="site-foot__base mono">
-        <span>© 2026 Faro</span>
+        <span>© 2026 Kurono</span>
         <span>Image rights belong to their respective owners</span>
         <a href="#top">Back to top ↑</a>
       </div>
@@ -347,6 +348,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/assets/js/app.js?v=3"></script>
+  <script type="module" src="/assets/js/app.js?v=4"></script>
 </body>
 </html>
