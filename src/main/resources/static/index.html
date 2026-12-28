@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faro — A quiet wallpaper archive</title>
+  <meta name="description" content="Faro is a quiet, high-resolution wallpaper archive. Search live wallpapers from Wallhaven, filter by shape, resolution and colour, preview on desktop and phone, and download in one click.">
+  <meta name="theme-color" content="#f2efe8">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://th.wallhaven.cc" crossorigin>
+  <link rel="preconnect" href="https://w.wallhaven.cc" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+</head>
+<body>
+  <a class="skip" href="#browse">Skip to wallpapers</a>
+
+  <header class="site-head" id="top">
+    <div class="wrap site-head__inner">
+      <a class="brand" href="/" id="brand" aria-label="Faro — home">
+        <span class="brand__mark">Faro</span>
+        <span class="brand__sub">Wallpaper archive</span>
+      </a>
+
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+        <input class="search__input" id="search-input" name="q" type="search" placeholder="Search the archive" aria-label="Search wallpapers" maxlength="100" spellcheck="false" enterkeyhint="search">
+        <button class="search__clear" id="search-clear" type="button" aria-label="Clear search" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <kbd class="search__hint" aria-hidden="true">/</kbd>
+      </form>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="nav__link" id="nav-browse" type="button">Browse</button>
+        <button class="nav__link" id="nav-collections" type="button">Collections</button>
+        <button class="nav__link nav__link--saved" id="nav-saved" type="button" aria-pressed="false">
+          Saved <span class="nav__count" id="saved-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="notice" id="notice" role="status" hidden>
+    <div class="wrap notice__inner">
+      <span class="notice__dot" aria-hidden="true"></span>
+      <p>Some Wallhaven results are unavailable. Local images fill in where needed.</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ───────────────────────── Today's cover ───────────────────────── -->
+    <section class="cover" id="cover" aria-labelledby="cover-title">
+      <div class="wrap">
+        <div class="cover__head">
+          <p class="eyebrow">Today's cover</p>
+          <p class="eyebrow eyebrow--muted" id="cover-date"></p>
+        </div>
+
+        <div class="cover__grid">
+          <div class="cover__text">
+            <h1 class="cover__title" id="cover-title"><span class="skeleton skeleton--title" aria-hidden="true"></span><span class="visually-hidden">Today's cover</span></h1>
+            <p class="cover__lede" id="cover-lede">One frame a day, picked from this month's most-loved 4K wallpapers.</p>
+            <div class="cover__tags" id="cover-tags"></div>
+            <div class="cover__actions" id="cover-actions" hidden>
+              <button class="btn btn--solid" id="cover-download" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                <span class="btn__label">Download</span>
+              </button>
+              <button class="btn btn--quiet" id="cover-preview" type="button">Preview</button>
+              <button class="btn btn--quiet" id="cover-more" type="button">More like this</button>
+            </div>
+          </div>
+
+          <figure class="cover__figure">
+            <button class="cover__plate is-loading" id="cover-open" type="button" aria-label="Preview today's cover">
+              <img id="cover-img" alt="" decoding="async" fetchpriority="high">
+            </button>
+            <figcaption class="cover__cap mono">
+              <span id="cover-cap-left"></span>
+              <a id="cover-cap-link" target="_blank" rel="noopener noreferrer" hidden></a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── Collections ───────────────────────── -->
+    <section class="collections" id="collections" aria-labelledby="collections-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="sec-title" id="collections-title">Six ways in</h2>
+          <p class="sec-note mono">Curated starting points · live counts</p>
+        </header>
+        <div class="collections__grid" id="collections-grid" aria-busy="true">
+          <div class="coll coll--skeleton"><span class="skeleton coll__sk-img"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div>
+          <div class="coll coll--skeleton"><span class="skeleton coll__sk-img"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div>
+          <div class="coll coll--skeleton"><span class="skeleton coll__sk-img"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div>
+          <div class="coll coll--skeleton"><span class="skeleton coll__sk-img"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div>
+          <div class="coll coll--skeleton"><span class="skeleton coll__sk-img"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div>
+          <div class="coll coll--skeleton"><span class="skeleton coll__sk-img"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--short"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── Browse ───────────────────────── -->
+    <section class="browse" id="browse" aria-labelledby="browse-title">
+      <div class="wrap">
+        <header class="sec-head browse__head">
+          <div class="browse__heading">
+            <p class="eyebrow" id="browse-eyebrow">The archive</p>
+            <h2 class="sec-title" id="browse-title">Browse the archive</h2>
+            <p class="browse__blurb" id="browse-blurb">Browse Full HD and larger wallpapers.</p>
+          </div>
+          <div>
+            <p class="sec-note mono" id="browse-count" aria-live="polite"></p>
+            <form id="jump" hidden>
+              <label for="jump-page">Jump to page</label>
+              <input id="jump-page" type="number" min="1" required>
+              <button class="tag-chip" type="submit">Go →</button>
+            </form>
+          </div>
+        </header>
+
+        <div id="libraries" role="group" aria-label="Wallpaper source">
+          <button class="chip-btn" data-source="wallhaven">Wallhaven</button>
+          <button class="chip-btn" data-source="bing">Bing Wallpaper</button>
+          <button class="chip-btn" data-source="nasa">NASA</button>
+          <button class="chip-btn" data-source="commons">Wikimedia Commons</button>
+        </div>
+        <div id="topics" role="group" aria-label="Browse topics" hidden></div>
+        <div class="toolbar" id="toolbar">
+          <button class="chip-btn chip-btn--filter" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filters">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+            Filters
+            <span class="chip-btn__count" id="filters-count" hidden>0</span>
+          </button>
+          <div class="toolbar__active" id="active-chips"></div>
+          <div class="toolbar__spacer"></div>
+          <button class="chip-btn chip-btn--screen" id="fits-btn" type="button" aria-pressed="false" title="Match shape and resolution to this screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            Fits my screen
+          </button>
+          <label class="select" for="sort-select">
+            <span class="visually-hidden">Sort wallpapers by</span>
+            <select id="sort-select"></select>
+          </label>
+        </div>
+
+        <div class="filters" id="filters" hidden>
+          <div class="filters__group">
+            <h3 class="filters__label mono">Category</h3>
+            <div class="seg" role="group" aria-label="Category">
+              <button class="seg__btn" type="button" data-filter="category" data-value="all">All</button>
+              <button class="seg__btn" type="button" data-filter="category" data-value="general">General</button>
+              <button class="seg__btn" type="button" data-filter="category" data-value="anime">Anime</button>
+              <button class="seg__btn" type="button" data-filter="category" data-value="people">People</button>
+            </div>
+          </div>
+          <div class="filters__group">
+            <h3 class="filters__label mono">Shape</h3>
+            <div class="seg" role="group" aria-label="Shape">
+              <button class="seg__btn" type="button" data-filter="ratio" data-value="any">Any</button>
+              <button class="seg__btn" type="button" data-filter="ratio" data-value="landscape">Landscape</button>
+              <button class="seg__btn" type="button" data-filter="ratio" data-value="ultrawide">Ultrawide</button>
+              <button class="seg__btn" type="button" data-filter="ratio" data-value="portrait">Portrait</button>
+              <button class="seg__btn" type="button" data-filter="ratio" data-value="square">Square</button>
+            </div>
+          </div>
+          <div class="filters__group">
+            <h3 class="filters__label mono">Resolution</h3>
+            <div class="seg" role="group" aria-label="Minimum resolution">
+              <button class="seg__btn" type="button" data-filter="res" data-value="hd">Full HD <span class="seg__sub">1920+</span></button>
+              <button class="seg__btn" type="button" data-filter="res" data-value="4k">4K <span class="seg__sub">3840+</span></button>
+              <button class="seg__btn" type="button" data-filter="res" data-value="5k">5K <span class="seg__sub">5120+</span></button>
+              <button class="seg__btn" type="button" data-filter="res" data-value="8k">8K <span class="seg__sub">7680+</span></button>
+            </div>
+          </div>
+          <div class="filters__group" id="range-group">
+            <h3 class="filters__label mono">Top of…</h3>
+            <div class="seg" role="group" aria-label="Time range">
+              <button class="seg__btn" type="button" data-filter="range" data-value="1d">Today</button>
+              <button class="seg__btn" type="button" data-filter="range" data-value="3d">3 days</button>
+              <button class="seg__btn" type="button" data-filter="range" data-value="1w">Week</button>
+              <button class="seg__btn" type="button" data-filter="range" data-value="1M">Month</button>
+              <button class="seg__btn" type="button" data-filter="range" data-value="3M">3 months</button>
+              <button class="seg__btn" type="button" data-filter="range" data-value="6M">6 months</button>
+              <button class="seg__btn" type="button" data-filter="range" data-value="1y">Year</button>
+            </div>
+          </div>
+          <div class="filters__group filters__group--wide">
+            <h3 class="filters__label mono">Colour <span class="filters__value" id="color-name"></span></h3>
+            <div class="swatches" id="swatches" role="group" aria-label="Colour"></div>
+          </div>
+          <div class="filters__foot">
+            <button class="link-btn" id="filters-reset" type="button">Reset all filters</button>
+            <button class="btn btn--solid btn--sm" id="filters-done" type="button">Show results</button>
+          </div>
+        </div>
+
+        <div class="grid" id="grid" aria-busy="true"></div>
+
+        <div class="grid__empty" id="grid-empty" hidden>
+          <p class="grid__empty-title serif">Nothing here — yet.</p>
+          <p class="grid__empty-text">No wallpaper matches that exact mix. Try a broader word, a lower resolution, or let go of a filter or two.</p>
+          <button class="btn btn--outline" id="empty-reset" type="button">Start over</button>
+        </div>
+
+        <div class="grid__error" id="grid-error" hidden>
+          <p class="grid__empty-title serif">The archive didn't answer.</p>
+          <p class="grid__empty-text">Check your connection and try again — Faro will pick up right where you left off.</p>
+          <button class="btn btn--outline" id="error-retry" type="button">Try again</button>
+        </div>
+
+        <div class="grid__foot" id="grid-foot">
+          <button class="btn btn--outline" id="load-more" type="button" hidden>Load more</button>
+          <div class="loader" id="grid-loader" hidden aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="grid__end mono" id="grid-end" hidden></p>
+        </div>
+        <div class="grid__sentinel" id="grid-sentinel" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── Saved ───────────────────────── -->
+    <section class="browse saved" id="saved" aria-labelledby="saved-title" hidden>
+      <div class="wrap">
+        <header class="sec-head saved__head">
+          <div class="browse__heading">
+            <p class="eyebrow">Kept in this browser</p>
+            <h2 class="sec-title" id="saved-title">Saved</h2>
+            <p class="browse__blurb">Wallpapers you've hearted stay here until you clear your browser data.</p>
+          </div>
+          <p class="sec-note mono" id="saved-note" aria-live="polite"></p>
+        </header>
+
+        <div class="grid" id="saved-grid"></div>
+
+        <div class="grid__empty" id="saved-empty" hidden>
+          <p class="grid__empty-title serif">Nothing saved yet.</p>
+          <p class="grid__empty-text">Tap the heart on any wallpaper and it will wait for you here.</p>
+          <button class="btn btn--outline" id="saved-back" type="button">Browse the archive</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────────────────── Footer ───────────────────────── -->
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="site-foot__top">
+        <div class="site-foot__brand">
+          <span class="brand__mark">Faro</span>
+          <p>A quiet archive for the thing behind everything else.</p>
+        </div>
+        <div class="site-foot__cols">
+          <div>
+            <h3 class="mono">Sources</h3>
+            <p>Wallhaven, Bing Wallpaper, NASA and Wikimedia Commons. Each preview links to the source. Check the creator’s licence and credit requirements before sharing.</p>
+          </div>
+          <div>
+            <h3 class="mono">Reserve shelf</h3>
+            <p>When Wallhaven can't be reached, the site falls back to a small local set from the original college gallery, so nothing breaks.</p>
+          </div>
+          <div>
+            <h3 class="mono">Built with</h3>
+            <p>Java 21, Spring Boot, Caffeine caches and plain JavaScript. A student portfolio project.</p>
+          </div>
+        </div>
+      </div>
+      <div class="site-foot__base mono">
+        <span>© 2026 Faro</span>
+        <span>Image rights belong to their respective owners</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ───────────────────────── Detail dialog ───────────────────────── -->
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail__shell">
+      <section class="detail__stage" id="detail-stage" data-mode="plain" aria-label="Wallpaper preview">
+        <div class="detail__topbar">
+          <div class="modes" role="group" aria-label="Preview frame">
+            <button class="modes__btn is-active" type="button" data-mode="plain" aria-pressed="true">Plain</button>
+            <button class="modes__btn" type="button" data-mode="desktop" aria-pressed="false">Desktop</button>
+            <button class="modes__btn" type="button" data-mode="phone" aria-pressed="false">Phone</button>
+          </div>
+          <span class="detail__count mono" id="detail-count" aria-hidden="true"></span>
+          <button class="detail__x" id="detail-close" type="button" aria-label="Close preview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="stage" id="stage">
+          <button class="stage__arrow stage__arrow--prev" id="detail-prev" type="button" aria-label="Previous wallpaper">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </button>
+          <figure class="device" id="device">
+            <div class="device__screen">
+              <img class="device__img" id="detail-img" alt="" decoding="async">
+              <div class="phone-ui" aria-hidden="true">
+                <span class="phone-ui__date" id="phone-date"></span>
+                <span class="phone-ui__time">9:41</span>
+                <span class="phone-ui__bar"></span>
+              </div>
+            </div>
+            <div class="device__stand" aria-hidden="true"></div>
+          </figure>
+          <button class="stage__arrow stage__arrow--next" id="detail-next" type="button" aria-label="Next wallpaper">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <aside class="detail__info" id="detail-info">
+        <p class="eyebrow" id="detail-eyebrow">Wallhaven</p>
+        <h2 class="detail__title" id="detail-title">Loading…</h2>
+        <p class="detail__by" id="detail-by"></p>
+
+        <dl class="detail__specs" id="detail-specs"></dl>
+
+        <div class="detail__tags-wrap" id="detail-tags-wrap" hidden>
+          <h3 class="filters__label mono">Tags</h3>
+          <div class="detail__tags" id="detail-tags"></div>
+        </div>
+
+        <div class="detail__actions">
+          <button class="btn btn--solid btn--wide" id="detail-download" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span class="btn__label">Download</span>
+          </button>
+          <button class="btn btn--outline" id="detail-save" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="btn__label" id="detail-save-label">Save</span>
+          </button>
+        </div>
+
+        <button class="detail__more" id="detail-more" type="button">More like this <span aria-hidden="true">→</span></button>
+
+        <div class="detail__source" id="detail-source"></div>
+
+        <p class="detail__note">Image rights belong to the original creators. Check the source for usage and attribution terms.</p>
+      </aside>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/assets/js/app.js?v=3"></script>
+</body>
+</html>

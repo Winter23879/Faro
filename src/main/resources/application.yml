@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: faro
+  jackson:
+    default-property-inclusion: non_null
+  web:
+    resources:
+      add-mappings: true
+
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types: text/html,text/css,application/javascript,application/json,image/svg+xml
+  error:
+    include-message: never
+    include-stacktrace: never
+
+faro:
+  wallhaven:
+    base-url: ${WALLHAVEN_BASE_URL:https://wallhaven.cc/api/v1}
+    api-key: ${WALLHAVEN_API_KEY:}
+    connect-timeout: 4s
+    read-timeout: 12s
+    download-timeout: 30s
+    user-agent: "FaroWallpaperArchive/1.0 (student portfolio project)"
+
+logging:
+  level:
+    root: INFO
+    com.faro.wallpapers: INFO
