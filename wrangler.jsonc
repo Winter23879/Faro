@@ -1,0 +1,13 @@
+{
+  "name": "faro",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": true,
+  "keep_vars": true,
+  "assets": { "directory": "./src/main/resources/static", "binding": "ASSETS" },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}
